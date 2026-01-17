@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+
+        <style>
+            body {
+        
+                font-family: Arial;
+        
+                background: #f4f6f8;
+        
+                padding: 20px;
+        
+            }
+        
+            h2 {
+        
+                color: #333;
+        
+            }
+        
+            input,
+            button {
+        
+                margin: 5px;
+        
+                padding: 8px;
+        
+                border-radius: 5px;
+        
+                border: 1px solid #aaa;
+        
+            }
+        
+            button {
+        
+                background: #4CAF50;
+        
+                color: white;
+        
+                cursor: pointer;
+        
+            }
+        
+            button:hover {
+        
+                background: #45a049;
+        
+            }
+        
+            .box {
+        
+                margin-top: 10px;
+        
+                padding: 10px;
+        
+                background: white;
+        
+                border-radius: 5px;
+        
+                font-weight: bold;
+        
+            }
+        </style>
+    </head>
+
+    <body>
+        <p>Add an item to the array:</p>
+        <input type="text" id="itemInput" placeholder="Example:Apple">
+        <button onclick="addItem()">Add</button>
+
+        <p>Join separator:</p>
+        <input type="text" id="separator" placeholder="Example: , or -">
+
+        <br><br>
+
+        <button onclick="joinArray()">Join Array</button>
+        <button onclick="popArray()">Pop Element</button>
+
+        <div class="box">Array: <span id="arrayDisplay"></span></div>
+        <div class="box">Result: <span id="result"></span></div>
+
+<p ide="demo"></p>
+        <script>
+            let arr=[];
+            function addItem(){
+
+                let item= document.getElementById("itemInput").value ;
+if (item !== ""){
+    arr.push(item);
+    document.getElementById("arrayDisplay").innerText= arr;
+document.getElementById("itemInput").value="";
+document.getElementById("result").innerText="";
+} 
+            }
+function joinArray(){
+    let sep=document.getElementById("separator").value || ",";
+    let joined=arr.joined(sep);
+    document.getElementById("result").innerText="Joined string: "+ joined;
+
+}
+function popArray(){
+    if (arr.length === 0);
+    document.getElementById("result").innerText="Array is empty!";
+    return;
+}
+let removed= arr.pop();
+document.getElementById("arrayDisplay").innerText= arr;
+    document.getElementById("result").innerText ="Popped element: "+removed;
+
+    
+        </script>
+    </body>
+</html>
